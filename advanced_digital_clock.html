@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        #clock { font-size: 48px; }
+        #controls { margin-top: 20px; }
+        button { margin: 5px; }
+    </style>
+</head>
+<body>
+    <div id="clock"></div>
+    <div id="controls">
+        <button id="toggleFullscreen">Toggle Fullscreen</button>
+        <button id="export">Export</button>
+        <input type="text" id="search" placeholder="Search" />
+    </div>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const formatted = now.toISOString().replace(/T/, ' ').replace(/\..+/, '');
+            document.getElementById('clock').innerText = formatted;
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function exportClock() {
+            const clockText = document.getElementById('clock').innerText;
+            const blob = new Blob([clockText], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = 'clock.txt';
+            link.click();
+        }
+
+        document.getElementById('toggleFullscreen').addEventListener('click', toggleFullscreen);
+        document.getElementById('export').addEventListener('click', exportClock);
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
