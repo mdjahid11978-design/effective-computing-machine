@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# TLC
+states/
+*.st
+*.out
+*.dot
+*.png
