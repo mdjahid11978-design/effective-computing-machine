@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+        h1 {
+            margin: 0;
+        }
+        .nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+        .nav li {
+            margin-left: 20px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #BB86FC;
+            font-weight: bold;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .card {
+            background: #1E1E1E;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .chart {
+            height: 300px;
+            width: 100%;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Business Dashboard</h1>
+        <nav>
+            <ul class="nav">
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#invoicing">Invoicing</a></li>
+                <li><a href="#inventory">Inventory</a></li>
+                <li><a href="#sales">Sales Tracking</a></li>
+                <li><a href="#customers">Customer Management</a></li>
+                <li><a href="#reports">Reports</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="card" id="analytics">
+            <h2>Analytics</h2>
+            <canvas id="analyticsChart" class="chart"></canvas>
+        </div>
+        <div class="card" id="invoicing">
+            <h2>Invoicing</h2>
+            <button onclick="exportInvoices()">Export Invoices</button>
+            <p>Invoice data will appear here...</p>
+        </div>
+        <div class="card" id="inventory">
+            <h2>Inventory</h2>
+            <p>Manage your inventory here...</p>
+        </div>
+        <div class="card" id="sales">
+            <h2>Sales Tracking</h2>
+            <canvas id="salesChart" class="chart"></canvas>
+        </div>
+        <div class="card" id="customers">
+            <h2>Customer Management</h2>
+            <p>Customer data will appear here...</p>
+        </div>
+        <div class="card" id="reports">
+            <h2>Reports</h2>
+            <p>Generate and view reports here...</p>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Your Company Name</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctxAnalytics = document.getElementById('analyticsChart').getContext('2d');
+        const analyticsChart = new Chart(ctxAnalytics, {
+            type: 'line',
+            data: {
+                labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+                datasets: [{
+                    label: 'Visitors',
+                    data: [100, 200, 300, 400, 500, 600],
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 2,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+        const ctxSales = document.getElementById('salesChart').getContext('2d');
+        const salesChart = new Chart(ctxSales, {
+            type: 'bar',
+            data: {
+                labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+                datasets: [{
+                    label: 'Sales',
+                    data: [150, 300, 450, 600, 750, 900],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+        function exportInvoices() {
+            alert('Export functionality to be implemented.');
+        }
+    </script>
+</body>
+</html>
